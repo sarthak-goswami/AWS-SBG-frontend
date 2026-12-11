@@ -1,0 +1,22 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html { scroll-behavior: smooth; }
+body { @apply bg-ink text-fg font-sans antialiased; }
+@layer components {
+  .field { @apply w-full rounded-md border border-white/10 bg-panel px-3 py-2.5 text-fg placeholder:text-muted focus:border-sky focus:outline-none; }
+  .label { @apply mb-1.5 block text-sm text-muted; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@layer utilities {
+  .bg-grid {
+    background-image: linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .bg-hero {
+  background-image:
+    radial-gradient(600px circle at 85% 0%, rgba(56,189,248,.18), transparent 60%),
+    radial-gradient(500px circle at 5% 100%, rgba(255,153,0,.13), transparent 60%),
+    linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,.07) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+}
+}
