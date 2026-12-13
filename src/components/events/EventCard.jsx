@@ -24,6 +24,7 @@ export default function EventCard({ event }) {
         <div className="mb-1 flex items-center gap-2"><Badge tone={style.text}>{event.category}</Badge>{past && <span className="text-xs text-muted">Past</span>}</div>
         <h3 className="font-display text-lg font-bold"><Link to={`/events/${event.id}`} className="group-hover:text-aws">{event.title}</Link></h3>
         <p className="mt-1 text-sm text-muted">{event.description}</p>
+        <p className="mt-1 text-sm text-muted">{event.registrationLink}</p>
         <p className="mt-2 flex items-center gap-1 text-xs text-muted"><MapPin className="h-3.5 w-3.5" />{event.location}</p>
       </div>
     </article>
