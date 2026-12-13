@@ -2,13 +2,17 @@ import { Link, useParams } from 'react-router-dom'
 import Container from '../components/common/Container'
 import Button from '../components/common/Button'
 import Badge from '../components/common/Badge'
-import useEvents from '../hooks/useEvents'
+import { Loader, ErrorNotice } from '../components/common/Status'
+import { getEvent } from '../services/api'
+import useFetch from '../hooks/useFetch'
 import { formatDate, isUpcoming } from '../utils/helpers'
+
 export default function EventDetails() {
   const { id } = useParams()
-  const { events } = useEvents()
-  const event = events.find((e) => String(e.id) === id)
-  if (!event) return <Container className="py-16"><p>That event does not exist.</p><Link className="text-sky" to="/events">Back to events</Link></Container>
+  const { data: event, loading, error, status, reload } = useFetch(() => getEvent(id), [id])
+  if (loading) return <Container className="py-16"><Loader /></Container>
+  if (status === 404) return <Container className="py-16"><p>That event does not exist.</p><Link className="text-sky" to="/events">Back to events</Link></Container>
+  if (error) return <Container className="py-16"><ErrorNotice message={error} onRetry={reload} /></Container>
   return (
     <Container className="max-w-3xl py-12">
       <Link to="/events" className="text-sm text-muted hover:text-fg">Back to events</Link>

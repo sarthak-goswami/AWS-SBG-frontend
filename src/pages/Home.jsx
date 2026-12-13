@@ -5,11 +5,12 @@ import SectionHeading from '../components/common/SectionHeading'
 import EventCard from '../components/events/EventCard'
 import Terminal from '../components/home/Terminal'
 import ServiceStrip from '../components/home/ServiceStrip'
+import { Loader, ErrorNotice } from '../components/common/Status'
 import useEvents from '../hooks/useEvents'
 import { isUpcoming } from '../utils/helpers'
 
 export default function Home() {
-  const { events } = useEvents()
+  const { events, loading, error, reload } = useEvents()
   const upcoming = events.filter((e) => isUpcoming(e.date)).slice(0, 3)
   return (
     <>
@@ -30,7 +31,9 @@ export default function Home() {
       <section className="pt-16">
         <Container>
           <SectionHeading title="Upcoming events" text="Open to students of all branches and years." />
-          {upcoming.map((e) => <EventCard key={e.id} event={e} />)}
+          {loading ? <Loader /> : error ? <ErrorNotice message={error} onRetry={reload} />
+            : upcoming.length ? upcoming.map((e) => <EventCard key={e.id} event={e} />)
+            : <p className="border-t border-white/10 py-8 text-muted">No upcoming events right now. Check back soon.</p>}
         </Container>
       </section>
     </>
