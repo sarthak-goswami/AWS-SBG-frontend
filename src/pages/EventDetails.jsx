@@ -20,6 +20,7 @@ export default function EventDetails() {
       <h1 className="mt-3 font-display text-3xl font-bold sm:text-4xl">{event.title}</h1>
       <p className="mt-2 text-muted">{formatDate(event.date)} at {event.location}</p>
       <p className="mt-6 text-lg">{event.description}</p>
+      <Link to={event.registrationLink}>Register for the event</Link>
       <div className="mt-8">{isUpcoming(event.date) ? <Button to="/join">Join the group to register</Button> : <p className="text-muted">This event has ended.</p>}</div>
     </Container>
   )
