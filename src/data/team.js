@@ -5,6 +5,7 @@ import saksham from "../../imaages/saksham.jpeg"
 import shivam from "../../imaages/shivam.jpeg"
 import sarthak from "../../imaages/sarthak.jpeg"
 import ashu from "../../imaages/ashu.jpeg"
+import shreya from "../../imaages/shreya.jpeg"
 import tarun from "../../imaages/tarun.jpeg"
 
 
@@ -16,5 +17,5 @@ export const initialTeam = [
   { id: 5, name: 'Sarthak Goswami', role: 'Technical Lead', group: 'Technical' , image :sarthak},
   { id: 6, name: 'Shivam Kumar', role: 'Events and Operations Lead', group: 'Events and Operations', image :shivam },
   { id: 7, name: 'Saksham Kaushik', role: 'Community Lead', group: 'Marketing and Community', image:saksham},
-  { id: 8, name: 'Shreya Goel', role: 'Marketing Lead', group: 'Marketing and Community' }
+  { id: 8, name: 'Shreya Goel', role: 'Marketing Lead', group: 'Marketing and Community', image:shreya }
 ]
