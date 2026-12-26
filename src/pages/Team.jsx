@@ -3,6 +3,11 @@ import Container from '../components/common/Container'
 import SectionHeading from '../components/common/SectionHeading'
 import TeamCard from '../components/team/TeamCard'
 import { initialTeam } from '../data/team'
+// import pratishtha from "../../imaages/pratishtha.jpeg"
+// import naksh from "../../imaages/naksh.jpeg"
+// import saksham from "../../imaages/saksham.jpeg"
+// import shivam from "../../imaages/shivam.jpeg"
+// import sarthak from "../../imaages/sarthak.jpeg"
 export default function Team() {
   const [team] = useState(initialTeam)
   const groups = [...new Set(team.map((m) => m.group))]
