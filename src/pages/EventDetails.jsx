@@ -1,12 +1,12 @@
 
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-
+import { Users } from 'lucide-react'
 import Container from '../components/common/Container'
 import Button from '../components/common/Button'
 import Badge from '../components/common/Badge'
 import { Loader, ErrorNotice } from '../components/common/Status'
-
+import { EVENT_STAFF } from '../utils/constants'
 import { useAuth } from '../context/AuthContext'
 import {
   getEvent,
@@ -23,7 +23,9 @@ export default function EventDetails() {
   const navigate = useNavigate()
   const location = useLocation()
 
+  
   const { user, loading: authLoading } = useAuth()
+  const canManageParticipants = user && EVENT_STAFF.includes(user.role)
 
   const {
     data: event,
@@ -190,6 +192,16 @@ export default function EventDetails() {
             Checking registration status...
           </p>
         )}
+
+        {canManageParticipants && (
+  <Button
+    to={`/events/${event.id}/participants`}
+    variant="outline"
+  >
+    <Users size={16} className="mr-2" />
+    Manage Participants
+  </Button>
+)}
 
         {/* Already registered */}
         {!authLoading && !registrationLoading && isRegistered && (

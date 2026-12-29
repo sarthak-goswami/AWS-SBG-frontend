@@ -10,6 +10,7 @@ import Login from './pages/Login'
 import CreateEvent from './pages/CreateEvent'
 import CreateProject from './pages/CreateProject'
 import MyRegistrations from './pages/MyRegistrations'
+import EventParticipants from './pages/EventParticipants'
 import RequireAuth from './components/auth/RequireAuth'
 import { EVENT_STAFF } from './utils/constants'
 import NotFound from './pages/NotFound'
@@ -27,7 +28,15 @@ export default function App() {
         <Route path="team" element={<Team />} />
         <Route path="join" element={<JoinUs />} />
         <Route path="login" element={<Login />} />
-        <Route path="my-registrations" element={<RequireAuth><MyRegistrations /></RequireAuth>}/>
+        <Route path="my-registrations" element={<RequireAuth><MyRegistrations /></RequireAuth>} />
+        <Route
+          path="events/:id/participants"
+          element={
+            <RequireAuth roles={EVENT_STAFF}>
+              <EventParticipants />
+            </RequireAuth>
+          }
+        />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

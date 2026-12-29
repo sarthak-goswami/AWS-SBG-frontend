@@ -101,3 +101,8 @@ export const getEventRegistrationStatus = (eventId) =>
 
 export const getMyRegistrations = () =>
   request('/registrations/my').then((j) => j.data)
+
+// ---- event participant management ----
+export const getEventRegistrations = (eventId) =>
+  request(`/registrations/event/${encodeURIComponent(eventId)}`)
+    .then((j) => j.data)
