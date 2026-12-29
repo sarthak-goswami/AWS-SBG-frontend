@@ -81,3 +81,23 @@ export const createEvent = (data) => request('/events', { method: 'POST', body: 
 export const setEventStatus = (id, status) => request(`/events/${id}/status`, { method: 'PATCH', body: { status } })
 export const createProject = (data) => request('/projects', { method: 'POST', body: data }).then((j) => normalizeProject(j.data))
 export const setProjectStatus = (id, status) => request(`/projects/${id}/status`, { method: 'PATCH', body: { status } })
+
+
+// ---- event registrations ----
+
+export const registerForEvent = (eventId) =>
+  request(`/registrations/${encodeURIComponent(eventId)}`, {
+    method: 'POST'
+  }).then((j) => j.data)
+
+export const cancelEventRegistration = (eventId) =>
+  request(`/registrations/${encodeURIComponent(eventId)}`, {
+    method: 'DELETE'
+  }).then((j) => j.data)
+
+export const getEventRegistrationStatus = (eventId) =>
+  request(`/registrations/status/${encodeURIComponent(eventId)}`)
+    .then((j) => j.data)
+
+export const getMyRegistrations = () =>
+  request('/registrations/my').then((j) => j.data)
